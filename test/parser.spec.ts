@@ -393,6 +393,39 @@ describe('for array indexes', () => {
     it('must correctly handle out of bounds array index', () => {
         expect(resolve([1, 2, 3], '-999').exists).toBeFalsy();
     });
+    it('must support bracket notation to access array element', () => {
+        const obj = {foo: [{val: 1}, {val: 2}]};
+        expect(resolve(obj, 'foo[1]')).toEqual({
+            chain: ['foo', '1'],
+            scope: obj,
+            options: undefined,
+            idx: 1,
+            exists: true,
+            value: {val: 2}
+        });
+    });
+    it('must support bracket notation with chained property access', () => {
+        const obj = {foo: [{val: 1}, {val: 2}]};
+        expect(resolve(obj, 'foo[0].val')).toEqual({
+            chain: ['foo', '0', 'val'],
+            scope: obj,
+            options: undefined,
+            idx: 2,
+            exists: true,
+            value: 1
+        });
+    });
+    it('must support bracket notation with index 0', () => {
+        const obj = {foo: [{val: 1}, {val: 2}]};
+        expect(resolve(obj, 'foo[-1].val')).toEqual({
+            chain: ['foo', '-1', 'val'],
+            scope: obj,
+            options: undefined,
+            idx: 2,
+            exists: true,
+            value: 2
+        });
+    });
 });
 
 describe('tokenizePath', () => {

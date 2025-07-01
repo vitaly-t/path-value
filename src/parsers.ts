@@ -15,10 +15,22 @@ import {isClass} from './utils';
  * Path-parsing options.
  */
 export function resolvePath(this: any, target: any, path: PathInput, options?: IPathOptions): IPathResult {
-    const chain = typeof path === 'string' ? path.indexOf('.') === -1 ? [path] : path.split('.') : path;
-    const len = chain.length, ignoreFunctions = options && options.ignoreFunctions,
+    const chain =
+        typeof path === 'string'
+            ? path.indexOf('[') === -1 && path.indexOf('.') === -1
+                ? [path]
+                : path.indexOf('[') !== -1
+                  ? tokenizePath(path)
+                  : path.split('.')
+            : path;
+    const len = chain.length,
+        ignoreFunctions = options && options.ignoreFunctions,
         ownProperties = options && options.ownProperties;
-    let value, isThis, i = 0, exists = true, scope = target;
+    let value,
+        isThis,
+        i = 0,
+        exists = true,
+        scope = target;
     for (i; i < len; i++) {
         const name = chain[i];
         if (name === '') {
@@ -81,9 +93,10 @@ export function resolvePath(this: any, target: any, path: PathInput, options?: I
  * Valid JavaScript property path.
  */
 export function tokenizePath(path: string): string[] {
-    const res = [], reg = /\[\s*(-*\d+)(?=\s*])|\[\s*(["'])((?:\\.|(?!\2).)*)\2\s*]|[-\w$]+/g;
+    const res = [],
+        reg = /\[\s*(-*\d+)(?=\s*])|\[\s*(["'])((?:\\.|(?!\2).)*)\2\s*]|[-\w$]+/g;
     let a;
-    while (a = reg.exec(path)) {
+    while ((a = reg.exec(path))) {
         res.push(a[1] || a[3] || a[0]);
     }
     return res;
