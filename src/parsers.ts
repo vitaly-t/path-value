@@ -42,7 +42,7 @@ export function resolvePath(this: any, target: any, path: PathInput, options?: I
         if (Array.isArray(target) && Number.isInteger(Number(name))) {
             value = target.at(Number(name));
         } else {
-            value = isThis ? target : !ownProperties || (isOwnProperty = target?.hasOwnProperty(name)) ? target[name] : undefined;
+            value = isThis ? target : !ownProperties || (isOwnProperty = Object.prototype.hasOwnProperty.call(target, name)) ? target[name] : undefined;
         }
         while (!ignoreFunctions && typeof value === 'function' && !isClass(value)) {
             value = value.call(target);

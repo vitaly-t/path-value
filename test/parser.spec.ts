@@ -317,6 +317,50 @@ describe('with options', () => {
     });
 
     describe('when ownProperties is set', () => {
+        it('must resolve on objects without a prototype', () => {
+            const target = Object.create(null);
+            target.first = Object.create(null);
+            target.first.value = 123;
+            expect(resolve(target, 'first.value', {ownProperties: true})).toEqual({
+                chain: ['first', 'value'],
+                scope: target,
+                options: {ownProperties: true},
+                idx: 1,
+                exists: true,
+                value: 123
+            });
+            expect(resolve(target, 'first.missing', {ownProperties: true})).toEqual({
+                chain: ['first', 'missing'],
+                scope: target,
+                options: {ownProperties: true},
+                idx: 1,
+                exists: false,
+                value: undefined
+            });
+        });
+        it('must resolve on objects with their own hasOwnProperty', () => {
+            const target = {first: {hasOwnProperty: 'text', value: 123}};
+            expect(resolve(target, 'first.value', {ownProperties: true})).toEqual({
+                chain: ['first', 'value'],
+                scope: target,
+                options: {ownProperties: true},
+                idx: 1,
+                exists: true,
+                value: 123
+            });
+        });
+        it('must not let an overridden hasOwnProperty expose inherited properties', () => {
+            const target = Object.create({inherited: 123});
+            target.hasOwnProperty = () => true;
+            expect(resolve(target, 'inherited', {ownProperties: true})).toEqual({
+                chain: ['inherited'],
+                scope: target,
+                options: {ownProperties: true},
+                idx: 0,
+                exists: false,
+                value: undefined
+            });
+        });
         const tst = {value: 123};
         Object.setPrototypeOf(tst, {inherited: 321});
         const target = {tst};
