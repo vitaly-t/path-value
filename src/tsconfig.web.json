@@ -1,7 +1,7 @@
 {
   "compilerOptions": {
     "module": "commonjs",
-    "target": "ES5",
+    "target": "ES2022",
     "declaration": true,
     "declarationDir": "../dist-web",
     "outDir": "../dist-web",
