@@ -2,7 +2,7 @@ path-value
 ----------
 
 [![ci](https://github.com/vitaly-t/path-value/actions/workflows/ci.yml/badge.svg)](https://github.com/vitaly-t/path-value/actions/workflows/ci.yml)
-[![Node Version](https://img.shields.io/badge/nodejs-16%20--%2022-green.svg?logo=node.js&style=flat)](https://nodejs.org)
+[![Node Version](https://img.shields.io/badge/nodejs-18%20--%2026-green.svg?logo=node.js&style=flat)](https://nodejs.org)
 
 Property path-to-value resolver, in TypeScript.
 
